@@ -1,0 +1,19 @@
+ROTEIRO DO VÍDEO (2 a 3 minutos)
+Grave a tela com o programa rodando no NetBeans (ex.: Xbox Game Bar no
+Windows: tecla Windows + G; ou OBS Studio). Fale em voz alta cada passo.
+
+0:00  Apresentação: "Somos [nomes], este é o Sistema de Biblioteca em
+      Java Swing feito no NetBeans."
+0:15  Mostre rapidamente o projeto no NetBeans (pacotes modelo, dados,
+      visao) e clique em Executar (F6).
+0:30  Menu principal: mostre os 4 botões.
+0:40  Botão "Livros": cadastre 2 livros; mostre a tabela. Clique em
+      "Voltar ao menu".
+1:10  Botão "Membros": cadastre 1 membro; mostre a tabela. Volte ao menu.
+1:30  Botão "Empréstimos": escolha membro e livro, registre o empréstimo.
+1:50  Volte ao menu, abra "Livros" e mostre a situação "Emprestado".
+      Tente remover esse livro e mostre a mensagem de bloqueio.
+2:10  Em "Empréstimos", selecione a linha e clique em "Registrar
+      devolução"; mostre a data preenchida.
+2:30  Encerramento: "Os dados ficam em ArrayList e as classes de modelo
+      usam getters e setters. Obrigado!"

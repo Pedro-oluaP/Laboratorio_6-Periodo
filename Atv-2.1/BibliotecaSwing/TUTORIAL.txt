@@ -1,0 +1,74 @@
+=====================================================================
+ TUTORIAL - SISTEMA DE BIBLIOTECA (Java Swing / NetBeans)
+ ED02 - Atividade Prática Avaliativa 01
+ Dupla: ______________________  e  ______________________
+=====================================================================
+
+1) COMO ABRIR E EXECUTAR NO NETBEANS
+---------------------------------------------------------------------
+ 1. Extraia o arquivo .zip do projeto.
+ 2. No NetBeans: Arquivo > Abrir Projeto... e selecione a pasta
+    "BibliotecaSwing" (o ícone do projeto aparece como projeto Maven).
+ 3. Clique com o botão direito no projeto > "Executar" (ou tecla F6).
+    A classe principal é biblioteca.Main.
+ Requisito: JDK 8 ou superior.
+
+2) COMO NAVEGAR NO SISTEMA
+---------------------------------------------------------------------
+ MENU PRINCIPAL
+   Mostra quatro botões: Livros, Membros, Empréstimos e Sair.
+   A navegação entre as telas é feita SOMENTE por esses botões.
+   Ao abrir uma tela, o menu fica escondido; ao voltar, reaparece.
+
+ TELA "LIVROS"
+   - Preencha Título, Autor e Ano e clique em "Cadastrar".
+   - O livro aparece na tabela com a situação "Disponível".
+   - Para excluir: clique na linha do livro e em "Remover selecionado".
+     (Livro emprestado não pode ser removido.)
+   - "Voltar ao menu" (ou o X da janela) retorna ao menu principal.
+
+ TELA "MEMBROS"
+   - Preencha Nome e E-mail e clique em "Cadastrar".
+   - Para excluir: selecione a linha e clique em "Remover selecionado".
+     (Membro com livro emprestado não pode ser removido.)
+   - "Voltar ao menu" retorna ao menu principal.
+
+ TELA "EMPRÉSTIMOS"
+   - Escolha o Membro, o Livro (a lista mostra só os disponíveis) e o
+     prazo em dias; clique em "Registrar empréstimo".
+   - O livro passa a constar como "Emprestado" na tela de Livros.
+   - Para devolver: selecione o empréstimo na tabela e clique em
+     "Registrar devolução". A data de devolução é preenchida e o livro
+     volta a ficar disponível.
+   - "Voltar ao menu" retorna ao menu principal.
+
+ ORDEM SUGERIDA PARA TESTAR
+   1) Cadastre 2 livros   2) Cadastre 1 membro
+   3) Registre um empréstimo   4) Tente remover o livro emprestado
+      (o sistema bloqueia)   5) Registre a devolução.
+
+ OBSERVAÇÃO: os dados ficam em listas (ArrayList) na memória. Ao
+ fechar o programa, todos os registros são perdidos.
+
+3) ESTRUTURA DO PROJETO
+---------------------------------------------------------------------
+ biblioteca.modelo   Livro, Membro, Emprestimo
+                     (atributos privados + getters e setters)
+ biblioteca.dados    Biblioteca: guarda os três ArrayList e as regras
+                     (cadastrar, remover, emprestar, devolver)
+ biblioteca.visao    TelaPrincipal (menu), TelaBase (código comum),
+                     TelaLivros, TelaMembros, TelaEmprestimos
+ biblioteca          Main (inicia o programa)
+
+4) COMO AS TELAS SE CONECTAM AO MODELO
+---------------------------------------------------------------------
+ - As telas nunca guardam dados: elas chamam a classe Biblioteca, que
+   mantém as listas de objetos Livro, Membro e Emprestimo.
+ - Para exibir, a tela percorre a lista e lê cada objeto pelos GETTERS
+   (getTitulo(), getNome(), getDataEmprestimo()...) para preencher a
+   tabela (JTable) ou os combos (JComboBox).
+ - Para alterar, a tela chama métodos como cadastrarLivro(...),
+   registrarEmprestimo(...) e devolver(...), e depois chama atualizar()
+   para redesenhar a tabela.
+ - Como existe uma única instância de Biblioteca (Singleton), um livro
+   cadastrado na tela de Livros aparece na tela de Empréstimos.
