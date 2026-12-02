@@ -1,0 +1,27 @@
+FORMULÁRIO DE CADASTRO DE PESSOA - JavaFX (NetBeans)
+
+COMO ABRIR
+ 1. Extraia o .zip. No NetBeans: Arquivo > Abrir Projeto > pasta FormularioJavaFX.
+ 2. Use JDK 17 ou superior (Ferramentas > Plataformas Java).
+ 3. Botão direito no projeto > "Build with Dependencies" (o Maven baixa o
+    JavaFX na 1ª vez, precisa de internet) e depois Executar (F6).
+
+ARQUIVOS (src/main)
+ java/cadastro/FormularioCadastro.java  Versão principal, em código
+                                        (Application, Stage, Scene, GridPane,
+                                        Label, TextField, ComboBox, Button,
+                                        ObservableList e lambda).
+ java/cadastro/DadosFormulario.java     Listas (ObservableList) e Alert.
+ java/cadastro/FormularioFxmlApp.java   Versão alternativa que carrega o .fxml
+ java/cadastro/FormularioController.java Controlador do .fxml
+ resources/cadastro/formulario.fxml     Layout em FXML (GridPane)
+ resources/cadastro/estilo.css          Estilo
+
+COMO USAR
+ Preencha CPF, Nome e Endereço, escolha Estado e Cargo e clique em
+ "Imprimir Dados": abre uma janela de mensagem (Alert) com os dados.
+ Se faltar algum campo, aparece um aviso.
+
+CAPTURA DE TELA
+ Execute o programa, preencha como na figura do enunciado, clique em
+ "Imprimir Dados" e tire o print com as duas janelas visíveis.

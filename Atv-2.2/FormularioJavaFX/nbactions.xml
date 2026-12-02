@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Faz o botão Executar (F6) do NetBeans rodar o JavaFX pelo plugin do Maven -->
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <goals>
+            <goal>javafx:run</goal>
+        </goals>
+    </action>
+</actions>

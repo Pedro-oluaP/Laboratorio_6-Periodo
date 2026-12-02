@@ -1,0 +1,32 @@
+/* Estilo do formulário (usado pelas duas versões) */
+
+.form-grid {
+    -fx-background-color: #f0f0f0;
+}
+
+.label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.text-field {
+    -fx-pref-width: 200px;
+    -fx-background-radius: 3;
+}
+
+.combo-box {
+    -fx-pref-width: 200px;
+}
+
+.button {
+    -fx-background-color: #3b7dd8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 6 18 6 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2f66b3;
+}
