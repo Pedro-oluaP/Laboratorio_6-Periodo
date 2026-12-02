@@ -1,0 +1,20 @@
+ROTEIRO DO VÍDEO (2 a 3 minutos)
+Grave a tela com o programa rodando no NetBeans (Windows: tecla Windows + G
+abre o Xbox Game Bar; ou use o OBS Studio). Fale em voz alta cada passo.
+
+0:00  Apresentação: "Meu nome é [NOME], esta é a Atividade 03, o Sistema
+      Bancário em Java Swing feito no NetBeans."
+0:15  Mostre o projeto no NetBeans (pacotes modelo, dados, visao) e
+      clique em Executar (F6).
+0:30  Menu principal: mostre os botões.
+0:40  Clientes: cadastre "Ana Souza" (CPF 12345678909) e "Bruno Lima"
+      (CPF 98765432100). Tente repetir o CPF e mostre o aviso.
+1:10  Contas: abra uma Corrente para a Ana e uma Poupança para o Bruno.
+1:30  Operações: na conta da Ana, deposite 1000,00. Tente sacar 2000,00
+      e mostre a mensagem de saldo insuficiente. Saque 1200,00 (usa o
+      cheque especial).
+1:55  Deposite 1200,00 de novo e transfira 600,00 para a conta do Bruno.
+2:15  Na conta do Bruno, clique em "Aplicar rendimento".
+2:30  Extrato: mostre o extrato das duas contas.
+2:50  Encerramento: "O modelo usa herança (Conta, ContaCorrente e
+      ContaPoupanca), exceção própria e ArrayList. Obrigado!"

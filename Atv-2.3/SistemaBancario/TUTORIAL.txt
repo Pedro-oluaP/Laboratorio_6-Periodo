@@ -1,0 +1,68 @@
+=====================================================================
+ TUTORIAL - SISTEMA BANCÁRIO (Java Swing / NetBeans)
+ ED02 - Atividade Prática Avaliativa 03
+ Atividade escolhida: 02 | 03 Atividade Prática (Sistema Bancário)
+ Aluno: NOME DO ALUNO
+=====================================================================
+
+1) COMO ABRIR E EXECUTAR NO NETBEANS
+---------------------------------------------------------------------
+ 1. Extraia o arquivo .zip.
+ 2. No NetBeans: Arquivo > Abrir Projeto... e selecione a pasta
+    "SistemaBancario" (projeto Maven).
+ 3. Botão direito no projeto > Executar (ou F6). Classe principal:
+    banco.Main. Requisito: JDK 8 ou superior.
+
+2) COMO NAVEGAR NO SISTEMA
+---------------------------------------------------------------------
+ MENU PRINCIPAL: botões Clientes, Contas, Operações, Extrato e Sair.
+ A navegação entre as telas é feita por esses botões. Em cada tela,
+ "Voltar ao menu" (ou o X da janela) retorna ao menu principal.
+
+ Siga esta ordem na primeira vez que usar:
+
+ 1) CLIENTES
+    Informe Nome e CPF (11 dígitos, com ou sem pontuação) e clique em
+    "Cadastrar". O sistema recusa CPF inválido ou repetido.
+
+ 2) CONTAS
+    Escolha o cliente e o tipo (Corrente ou Poupança) e clique em
+    "Abrir conta". Cada conta recebe um número (começa em 1001) e nasce
+    com saldo zero. A tabela lista todas as contas e seus saldos.
+      - Conta Corrente: permite cheque especial de R$ 500,00.
+      - Conta Poupança: só permite sacar o que tem; rende 0,5%.
+
+ 3) OPERAÇÕES
+    Escolha a conta; o saldo aparece na tela. Digite o valor
+    (ex.: 150,00) e clique em:
+      - Depositar: soma o valor ao saldo.
+      - Sacar: retira o valor (respeitando o limite da conta).
+      - Transferir: retira da conta escolhida e deposita na "Conta de
+        destino" (a de baixo).
+      - Aplicar rendimento: só para poupança; credita 0,5% do saldo.
+    Se a operação não for permitida (valor inválido, saldo
+    insuficiente), aparece uma mensagem explicando o motivo.
+
+ 4) EXTRATO
+    Escolha a conta para ver todas as movimentações (data, descrição,
+    valor e saldo após cada uma) e o saldo atual.
+
+ OBSERVAÇÃO: os dados ficam em listas (ArrayList) na memória. Ao
+ fechar o programa, tudo é perdido.
+
+3) O MODELO (resumo)
+---------------------------------------------------------------------
+ banco.modelo
+   Cliente       nome e CPF do titular.
+   Conta         classe ABSTRATA: número, titular, saldo, extrato e as
+                 operações depositar, sacar e transferir.
+   ContaCorrente herda de Conta; saque pode ir até saldo + limite.
+   ContaPoupanca herda de Conta; saque só até o saldo; tem rendimento.
+   Transacao     uma linha do extrato (descrição, valor, data, saldo).
+   SaldoInsuficienteException  erro lançado quando o saque ou a
+                 transferência passa do limite permitido.
+ banco.dados
+   Banco         guarda os ArrayList de clientes e contas.
+ banco.visao
+   TelaPrincipal, TelaClientes, TelaContas, TelaOperacoes, TelaExtrato.
+ Todos os atributos são privados, com getters e setters.
