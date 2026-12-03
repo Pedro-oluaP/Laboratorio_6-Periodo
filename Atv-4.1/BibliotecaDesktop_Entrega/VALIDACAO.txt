@@ -1,0 +1,20 @@
+VALIDACAO TECNICA DO PACOTE
+===========================
+
+- Projeto Java compilado com Apache Ant: BUILD SUCCESSFUL.
+- 16 arquivos-fonte Java compilados em JDK 21 usando compatibilidade de fonte Java 17.
+- Hash PBKDF2 dos dois usuarios iniciais verificado com PasswordUtil.verify(): true.
+- Operacoes de lista, insercao, pesquisa, atualizacao e exclusao testadas com MemoryLivroDAO:
+  CRUD demonstrativo OK.
+- Interface Swing aberta em ambiente grafico virtual e capturas geradas.
+
+LIMITACAO DO AMBIENTE DE VALIDACAO
+----------------------------------
+Nao havia servidor MySQL nem MySQL Connector/J configurado neste ambiente. Portanto,
+nao foi possivel executar um teste de integracao real de login/CRUD contra o MySQL.
+A aplicacao JDBC esta implementada; para o teste real, configure o servidor, importe
+ database/biblioteca_db.sql e adicione mysql-connector-j.jar pelo NetBeans, conforme
+COMO_EXECUTAR.txt.
+
+As capturas de tela usam a classe auxiliar demo.PreviewLauncher e dados em memoria.
+Elas demonstram as telas, nao uma conexao efetiva com o MySQL.

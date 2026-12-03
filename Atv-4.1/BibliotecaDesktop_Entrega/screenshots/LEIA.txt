@@ -1,0 +1,17 @@
+CAPTURAS DE TELA - BIBLIOTECA DESKTOP
+
+01_login.png
+  Tela de autenticacao Swing.
+
+02_acervo_livros.png
+  Painel principal com o formulario e a listagem de cinco livros de exemplo.
+
+03_livro_selecionado.png
+  Formulario preenchido ao selecionar um livro na tabela, demonstrando a preparacao
+  dos campos para consulta/atualizacao.
+
+IMPORTANTE:
+As capturas foram obtidas com demo.PreviewLauncher e dados ficticios em memoria,
+exclusivamente para demonstrar a interface. A aplicacao de entrega inicia em Main.java
+e utiliza LoginController, UsuarioDAO, LivroDAO e JDBC/MySQL. O MySQL real e o driver
+Connector/J devem ser configurados conforme COMO_EXECUTAR.txt.

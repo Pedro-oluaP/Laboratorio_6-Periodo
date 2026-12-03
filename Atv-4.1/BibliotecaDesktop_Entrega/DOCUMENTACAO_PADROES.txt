@@ -1,0 +1,128 @@
+BIBLIOTECA DESKTOP - DOCUMENTACAO DA ARQUITETURA
+================================================
+
+1. VISAO GERAL
+--------------
+O sistema foi desenvolvido em Java Swing com persistencia via JDBC no MySQL.
+A arquitetura separa interface, regras de coordenacao, entidades e acesso a dados.
+A organizacao segue os pacotes model, view, controller, dao, factory e database,
+conforme a estrutura sugerida no enunciado.
+
+Fluxo principal:
+Usuario -> View Swing -> Controller -> DAO -> DatabaseConnection (Singleton)
+       -> ConnectionFactory (Factory) -> JDBC -> MySQL
+
+2. MVC (MODEL - VIEW - CONTROLLER)
+----------------------------------
+MODEL - pacote model
+- Usuario.java representa o usuario autenticado, com ID, nome e e-mail.
+- Livro.java representa um livro com ID, titulo, autor, editora, ano de publicacao,
+  ISBN e quantidade disponivel.
+- As classes de modelo nao exibem janelas nem executam comandos SQL.
+
+VIEW - pacote view
+- LoginView.java apresenta os campos de e-mail e senha.
+- MenuPrincipalView.java apresenta o usuario autenticado, a navegacao e o painel.
+- LivroView.java apresenta o formulario de livro, botoes e JTable.
+- As Views coletam os dados digitados e apresentam resultados/mensagens. Nao contem
+  instrucoes SQL nem criam conexoes com o MySQL.
+
+CONTROLLER - pacote controller
+- LoginController.java recebe e-mail/senha, solicita autenticacao ao UsuarioDAO e,
+  se as credenciais forem validas, abre o painel principal.
+- MenuPrincipalController.java coordena a navegacao e cria o modulo de livros.
+- LivroController.java valida dados, chama os metodos do LivroDAO e atualiza a View.
+- Os Controllers conectam as acoes do usuario com as operacoes da camada DAO.
+
+3. DAO (DATA ACCESS OBJECT)
+---------------------------
+O pacote dao concentra o acesso ao banco.
+
+UsuarioDAO.java
+- Consulta usuario por e-mail com PreparedStatement.
+- Recupera o hash armazenado e delega a verificacao para PasswordUtil.
+- So retorna um Usuario quando a senha informada corresponde ao hash salvo.
+
+LivroDAO.java
+- inserir(Livro): executa INSERT.
+- listarTodos(): executa SELECT de todos os registros.
+- buscarPorId(int): consulta um registro pela chave primaria.
+- pesquisar(String): pesquisa por trecho do titulo ou do autor.
+- atualizar(Livro): executa UPDATE pela chave primaria.
+- excluir(int): executa DELETE pelo ID.
+
+As instrucoes SQL ficam nos DAOs e nao nas telas ou controllers. As consultas
+parametrizadas utilizam PreparedStatement para evitar concatenacao de dados do usuario.
+Conexoes e ResultSets sao fechados com try-with-resources.
+
+4. FACTORY
+-----------
+A classe factory.ConnectionFactory implementa o papel de Factory.
+- Centraliza URL JDBC, usuario, senha e carregamento do driver.
+- O metodo estatico getConnection() cria e devolve uma Connection JDBC.
+- As configuracoes podem ser fornecidas por propriedades Java ou variaveis de ambiente.
+- Nenhum DAO precisa conhecer ou repetir os detalhes de DriverManager e da URL.
+
+5. SINGLETON
+------------
+A classe database.DatabaseConnection implementa Singleton.
+- O construtor e privado.
+- Existe uma unica instancia acessivel por getInstance().
+- O metodo getConnection() dessa instancia delega a criacao da conexao para
+  ConnectionFactory.
+
+Conforme a observacao do enunciado, Singleton controla a instancia do gerenciador,
+mas nao mantem uma conexao JDBC fisica permanentemente aberta. Cada operacao DAO
+solicita uma conexao e a fecha ao terminar.
+
+6. SEGURANCA DA AUTENTICACAO
+----------------------------
+- A tabela usuario armazena o campo senha como VARCHAR(255), contendo um hash no
+  formato pbkdf2$iteracoes$saltBase64$hashBase64.
+- PasswordUtil.java utiliza PBKDF2WithHmacSHA256, salt aleatorio e 120.000 iteracoes.
+- A autenticacao nunca compara senha em texto puro com um valor armazenado em texto puro.
+- A comparacao dos hashes usa MessageDigest.isEqual.
+- As senhas de demonstracao presentes no SQL sao Biblioteca@123; apenas seus hashes
+  estao gravados nos INSERTs.
+
+7. CLEAN CODE E TRATAMENTO DE ERROS
+-----------------------------------
+- Classes e metodos possuem nomes relacionados a suas responsabilidades.
+- Consultas SQL estao centralizadas nos DAOs.
+- Try-with-resources encerra Connection, PreparedStatement e ResultSet.
+- Controllers validam campos obrigatorios, ano, quantidade e ID.
+- O sistema apresenta mensagens para falhas de autenticacao, validacao e persistencia.
+- O ISBN e unico no banco para evitar duplicidade de identificacao.
+
+8. ESQUEMA DO BANCO
+-------------------
+Banco: biblioteca_db
+
+Tabela usuario:
+- id INT AUTO_INCREMENT PRIMARY KEY
+- nome VARCHAR(100) NOT NULL
+- email VARCHAR(100) NOT NULL UNIQUE
+- senha VARCHAR(255) NOT NULL
+
+Tabela livro:
+- id INT AUTO_INCREMENT PRIMARY KEY
+- titulo VARCHAR(150) NOT NULL
+- autor VARCHAR(100) NOT NULL
+- editora VARCHAR(100) NOT NULL
+- ano_publicacao INT NOT NULL
+- isbn VARCHAR(20) NOT NULL UNIQUE
+- quantidade INT NOT NULL DEFAULT 0
+
+O arquivo database/biblioteca_db.sql cria as tabelas e popula dois usuarios e cinco
+livros de exemplo.
+
+9. LIMITES DESTA ENTREGA
+------------------------
+O enunciado contextualiza uma segunda etapa futura com JPA/Hibernate. Esta entrega
+implementa a primeira etapa: Java Swing, JDBC, MySQL e os padroes MVC, DAO, Factory
+e Singleton. JPA/Hibernate nao foi incluido nesta versao.
+
+O projeto precisa do MySQL Server em execucao e do MySQL Connector/J adicionado como
+biblioteca externa no NetBeans para executar a autenticacao e persistir operacoes reais.
+A classe demo.PreviewLauncher, destinada apenas a previews, usa dados ficticios em
+memoria e nao representa a persistencia JDBC.

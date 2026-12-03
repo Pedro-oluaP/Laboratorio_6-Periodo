@@ -1,0 +1,113 @@
+BIBLIOTECA DESKTOP - COMO CONFIGURAR E UTILIZAR
+================================================
+
+1. REQUISITOS
+-------------
+- JDK 17 ou superior.
+- Apache NetBeans com suporte a projetos Java com Ant.
+- MySQL Server 8.0 ou superior.
+- MySQL Connector/J (driver JDBC oficial).
+
+2. ABRIR O PROJETO NO NETBEANS
+------------------------------
+1. Extraia BibliotecaDesktop_Entrega.zip para uma pasta local.
+2. Abra o NetBeans.
+3. Selecione File > Open Project.
+4. Escolha a pasta BibliotecaDesktop.
+5. Aguarde o IDE reconhecer o projeto Java com Ant.
+
+3. CONFIGURAR O DRIVER JDBC
+---------------------------
+1. Baixe o MySQL Connector/J no site oficial da MySQL.
+2. No NetBeans, clique com o botao direito no projeto e selecione Properties.
+3. Abra Libraries e clique em Add JAR/Folder.
+4. Selecione mysql-connector-j-<versao>.jar e confirme.
+5. A classe ConnectionFactory utiliza o driver com.mysql.cj.jdbc.Driver.
+
+O JAR do Connector/J e uma dependencia externa e nao foi redistribuido dentro do ZIP.
+
+4. CRIAR O BANCO E INSERIR DADOS INICIAIS
+-----------------------------------------
+1. Abra MySQL Workbench ou outro cliente MySQL.
+2. Abra o arquivo database/biblioteca_db.sql.
+3. Execute todo o script.
+4. O script cria o banco biblioteca_db, as tabelas usuario e livro e insere dois
+   usuarios e cinco livros para teste.
+
+5. CONFIGURAR USUARIO E SENHA DO MYSQL
+--------------------------------------
+A configuracao fica centralizada em src/factory/ConnectionFactory.java.
+
+Por padrao, o sistema tenta usar:
+- URL: jdbc:mysql://localhost:3306/biblioteca_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+- Usuario: root
+- Senha: vazia
+
+Altere os valores padrao no metodo getConnection() ou defina variaveis de ambiente:
+- BIBLIOTECA_DB_URL
+- BIBLIOTECA_DB_USER
+- BIBLIOTECA_DB_PASSWORD
+
+Tambem e possivel usar propriedades Java:
+-Dbiblioteca.db.url=...
+-Dbiblioteca.db.user=...
+-Dbiblioteca.db.password=...
+
+6. EXECUTAR
+-----------
+1. Confirme que o MySQL Server esta iniciado.
+2. No NetBeans, selecione o projeto BibliotecaDesktop.
+3. Pressione F6 (Run Project).
+4. A tela de login sera exibida.
+
+7. CONTAS DE TESTE
+------------------
+Administrador
+E-mail: admin@biblioteca.com
+Senha: Biblioteca@123
+
+Voluntario
+E-mail: voluntario@biblioteca.com
+Senha: Biblioteca@123
+
+As senhas estao armazenadas no banco como hashes PBKDF2-HMAC-SHA256 com salt e
+120.000 iteracoes. O valor em texto puro nao e gravado na tabela.
+
+8. NAVEGACAO DO SISTEMA
+-----------------------
+LOGIN
+- Informe o e-mail e a senha de uma conta cadastrada.
+- Clique em Entrar no sistema.
+- Credenciais incorretas geram mensagem de erro e nao abrem o painel.
+
+PAINEL PRINCIPAL
+- Apos o login, a janela principal apresenta o usuario autenticado.
+- Selecione Acervo de livros no menu lateral para acessar o gerenciamento.
+- Use Sair do sistema para encerrar a sessao e voltar a tela de login.
+
+ACERVO DE LIVROS
+- Cadastrar: preencha titulo, autor, editora, ano, ISBN e quantidade; clique em
+  Cadastrar livro. O ID e gerado automaticamente.
+- Listar: clique em Listar todos para atualizar a tabela.
+- Consultar: informe o ID no campo de consulta e clique em Consultar ID.
+- Pesquisar: informe parte do titulo ou do autor e clique em Pesquisar titulo/autor.
+- Atualizar: selecione uma linha da tabela, edite os campos e clique em Atualizar
+  selecionado. A selecao preenche o ID e os campos do formulario.
+- Excluir: selecione o registro e clique em Excluir; confirme a operacao.
+- Limpar campos: limpa o formulario para iniciar outro cadastro.
+
+9. RESOLUCAO DE PROBLEMAS
+-------------------------
+- Mensagem sobre driver ausente: adicione o mysql-connector-j.jar em Libraries.
+- Falha de conexao: confirme se o servico MySQL esta ativo, se o banco existe e
+  se a URL, usuario e senha estao corretos.
+- Erro de ISBN duplicado: o ISBN e unico; use outro identificador.
+- Credenciais invalidas: execute novamente o script SQL ou confira o e-mail digitado.
+- Se o projeto nao compilar, confirme que o NetBeans esta usando JDK 17 ou superior.
+
+10. OBSERVACAO SOBRE A DEMONSTRACAO
+----------------------------------
+A classe demo.PreviewLauncher e um recurso auxiliar para visualizar a interface
+com dados ficticios em memoria sem configurar o MySQL. Ela serve apenas para
+previews e capturas de tela. A aplicacao de entrega inicia por Main.java e usa
+LoginController, UsuarioDAO, LivroDAO e JDBC/MySQL.
