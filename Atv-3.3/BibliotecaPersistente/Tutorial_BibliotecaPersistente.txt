@@ -1,0 +1,135 @@
+TUTORIAL RÁPIDO — SISTEMA BIBLIOTECAPERSISTENTE
+================================================
+
+1. O QUE É O SISTEMA
+--------------------
+O BibliotecaPersistente é uma aplicação desktop em Java Swing, criada como projeto
+Java Application baseado em Ant (sem Maven), com persistência em MySQL através de
+JDBC. A tela inicial apresenta três módulos: Livros, Membros e Empréstimos.
+
+2. PREPARAR O BANCO DE DADOS MYSQL
+----------------------------------
+1) Instale/inicie o MySQL Server e abra o MySQL Workbench (ou outro cliente MySQL).
+2) Abra o arquivo biblioteca_schema.sql que está dentro do projeto BibliotecaPersistente.
+3) Execute o script. Ele cria o banco 'biblioteca' e as tabelas 'livro', 'membro'
+   e 'emprestimo'.
+4) Confira se as três tabelas aparecem dentro do banco biblioteca.
+
+O SQL também está disponível como biblioteca_schema.txt, caso seja necessário abrir
+em um editor de texto simples.
+
+3. ABRIR O PROJETO NO NETBEANS
+-----------------------------
+1) Extraia BibliotecaPersistente.zip para uma pasta do computador.
+2) Abra o Apache NetBeans.
+3) Escolha File > Open Project (Arquivo > Abrir Projeto).
+4) Selecione a pasta BibliotecaPersistente extraída e confirme.
+5) O projeto deve aparecer com o nome BibliotecaPersistente. Ele usa Ant e não usa Maven.
+
+4. ADICIONAR O MYSQL CONNECTOR/J
+--------------------------------
+O driver JDBC é necessário em tempo de execução. O projeto está preparado para o arquivo
+lib/mysql-connector-j-9.6.0.jar (Connector/J 9.6 é compatível com MySQL Server 8.0 ou posterior).
+1) Baixe o MySQL Connector/J (arquivo .jar) no site oficial do MySQL: https://dev.mysql.com/downloads/connector/j/
+2) No NetBeans, clique com o botão direito em BibliotecaPersistente > Properties
+   (Propriedades).
+3) Entre em Libraries (Bibliotecas).
+4) Clique em Add JAR/Folder e selecione o arquivo mysql-connector-j-...jar baixado.
+5) Confirme em OK.
+
+Observação: o arquivo .jar do Connector/J não foi incluído neste pacote; coloque o
+JAR baixado dentro da pasta lib do projeto e adicione-o também pelas Libraries do NetBeans.
+
+5. CONFIGURAR USUÁRIO E SENHA DO MYSQL
+--------------------------------------
+Abra no NetBeans o arquivo:
+  src/biblioteca/db/ConnectionFactory.java
+
+No início da classe estão os parâmetros:
+  URL      = jdbc:mysql://localhost:3306/biblioteca?... 
+  USER     = root
+  PASSWORD = ""
+
+Ajuste USER e PASSWORD para o usuário e a senha configurados no seu MySQL. Se o
+servidor estiver em outro endereço ou porta, ajuste também a URL. Salve o arquivo.
+
+6. EXECUTAR O PROGRAMA
+----------------------
+1) Confirme que o MySQL está em execução.
+2) Confirme que o banco biblioteca foi criado pelo SQL.
+3) Confirme que o Connector/J foi adicionado em Project Properties > Libraries.
+4) No NetBeans, clique com o botão direito no projeto e escolha Run (Executar),
+   ou pressione F6.
+5) A janela principal do sistema será aberta.
+
+7. COMO NAVEGAR NO SISTEMA
+--------------------------
+TELA PRINCIPAL
+- Gerenciamento de Livros: abre o cadastro e a listagem dos livros.
+- Gerenciamento de Membros: abre o cadastro e a listagem dos membros.
+- Gerenciamento de Empréstimos: abre o controle de retirada e devolução.
+
+MÓDULO LIVROS
+- Preencha Título, Autor, Ano e ISBN.
+- Clique em Inserir Livro para gravar um novo registro.
+- A tabela abaixo mostra os livros cadastrados. Clique em uma linha para carregar
+  os dados nos campos.
+- Com uma linha selecionada, use Editar selecionado para salvar alterações ou
+  Remover selecionado para excluir o livro.
+- Listar / Atualizar recarrega a tabela; Limpar esvazia o formulário.
+- Título é obrigatório. Ano pode ficar vazio; quando informado, deve ser inteiro.
+
+MÓDULO MEMBROS
+- Preencha Nome e Matrícula (obrigatórios). Contato é opcional.
+- Clique em Cadastrar para inserir o membro.
+- Clique numa linha da tabela para selecionar um registro e carregar os campos.
+- Use Editar selecionado, Remover selecionado, Listar / Atualizar ou Limpar.
+- A matrícula não pode se repetir.
+
+MÓDULO EMPRÉSTIMOS
+- Selecione um Livro disponível no primeiro combo e um Membro no segundo combo.
+- Informe a Data início no padrão AAAA-MM-DD. O campo já vem preenchido com a data
+  atual, mas pode ser alterado.
+- Clique em Realizar Empréstimo. O registro será listado como ATIVO; enquanto ativo,
+  a data fim fica vazia no banco.
+- Para devolver, selecione na tabela a linha com situação ATIVO e clique em
+  Encerrar selecionado. Confirme a operação. A data fim será preenchida com a data
+  atual e a situação passará a FINALIZADO.
+- O filtro Exibir permite listar Todos, Ativos ou Finalizados.
+- O combo de livros mostra apenas os livros sem empréstimo ativo.
+- A tabela apresenta título do livro e nome do membro por meio de JOIN no banco.
+
+8. REGRAS IMPORTANTES
+---------------------
+- Um livro não pode ter dois empréstimos ativos ao mesmo tempo.
+- O histórico de empréstimos é preservado. Por isso, o banco impede excluir livro
+  ou membro que já esteja referenciado por um empréstimo; a tela exibe uma mensagem.
+- A matrícula do membro é única.
+- Mensagens de sucesso/erro são exibidas na tela; formulários são limpos depois de
+  inserção ou alteração concluída.
+
+9. MODO DE DEMONSTRAÇÃO (OPCIONAL)
+----------------------------------
+Para testar a navegação sem instalar/configurar o MySQL, é possível iniciar a
+aplicação com a propriedade -Dbiblioteca.demo=true. Nesse modo os dados ficam apenas
+na memória e desaparecem ao fechar o programa. O modo serve para demonstração e
+não substitui a persistência MySQL exigida no trabalho.
+
+Em execução pela linha de comando, depois de compilar:
+  java -Dbiblioteca.demo=true -cp build/classes biblioteca.App
+
+No modo normal do NetBeans, deixe essa propriedade desativada para usar o MySQL.
+
+10. PROBLEMAS COMUNS
+--------------------
+- "Driver MySQL não encontrado": verifique se adicionou o Connector/J em
+  Project Properties > Libraries.
+- "Access denied": confira usuário e senha em ConnectionFactory.java.
+- "Unknown database biblioteca": execute biblioteca_schema.sql no MySQL.
+- "Communications link failure": confirme que o serviço MySQL está ativo e que
+  a URL/porta em ConnectionFactory está correta.
+- Erro de chave estrangeira ao excluir: o registro possui histórico de empréstimo;
+  essa restrição é intencional para preservar os dados relacionados.
+
+Pronto! A tela principal permite alternar entre os três módulos e retornar ao menu
+fechando cada janela de gerenciamento.

@@ -1,0 +1,13 @@
+RELATÓRIO TÉCNICO - BibliotecaPersistente
+
+- Projeto Java Swing estruturado como Java Application Ant, sem Maven, com entrada em biblioteca.App.
+- A camada BibliotecaDAO concentra operações de persistência para manter a interface separada do acesso a dados.
+- Operações SQL usam PreparedStatement e try-with-resources (Connection, PreparedStatement e ResultSet).
+- As telas usam JTable não editável; a seleção captura o ID interno para UPDATE/DELETE/encerramento.
+- Combos da tela de empréstimos exibem id + título/nome por toString dos modelos e conservam o identificador.
+- Empréstimo ativo é representado por data_fim NULL. A finalização preenche data_fim com a data atual.
+- A listagem de empréstimos usa JOIN entre emprestimo, livro e membro para mostrar título e nome.
+- Chaves estrangeiras usam ON DELETE RESTRICT para preservar histórico; a interface apresenta mensagem amigável em caso de exclusão bloqueada.
+- Um livro não pode ter dois empréstimos ativos: a rotina JDBC abre transação, bloqueia a linha do livro com SELECT ... FOR UPDATE e verifica empréstimo ativo antes do INSERT.
+- A matrícula do membro é única no banco.
+- Modo opcional biblioteca.demo=true usa memória apenas para demonstração/teste; não é persistência e os dados desaparecem ao fechar a aplicação. O modo padrão permanece MySQL.

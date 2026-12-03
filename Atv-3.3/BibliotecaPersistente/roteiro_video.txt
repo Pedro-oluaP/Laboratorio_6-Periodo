@@ -1,0 +1,13 @@
+ROTEIRO DO VÍDEO — DEMONSTRAÇÃO DO BIBLIOTECAPERSISTENTE
+
+1. Exibe o arquivo biblioteca_schema.sql e a criação das tabelas.
+2. Abre o menu principal do sistema.
+3. Cadastra e lista O Pequeno Príncipe.
+4. Cadastra e lista o membro Ana Souza.
+5. Registra um empréstimo e mostra a situação ATIVO.
+6. Encerra o empréstimo e mostra a situação FINALIZADO.
+7. Exibe o filtro do histórico e orienta a configuração do Connector/J no NetBeans.
+
+O vídeo usa o modo de demonstração temporário em memória. O projeto abre em modo
+MySQL por padrão; os cadastros reais ficam persistidos no banco depois que o MySQL
+e o Connector/J são configurados conforme o tutorial.

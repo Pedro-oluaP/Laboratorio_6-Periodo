@@ -1,0 +1,9 @@
+ARQUIVO DO DRIVER JDBC
+
+Coloque nesta pasta o arquivo mysql-connector-j-9.6.0.jar (ou outra versão
+compatível) e adicione-o no NetBeans em:
+Project Properties > Libraries > Add JAR/Folder.
+
+Download oficial: https://dev.mysql.com/downloads/connector/j/
+A versão 9.6.0 oferece compatibilidade com MySQL Server 8.0 ou posterior.
+Consulte a versão adequada à instalação do seu MySQL no portal oficial.

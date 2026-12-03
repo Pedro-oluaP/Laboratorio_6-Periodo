@@ -1,0 +1,16 @@
+BibliotecaPersistente - Java Swing + MySQL
+Projeto NetBeans Java Application baseado em Ant, sem Maven.
+
+1. Abra a pasta BibliotecaPersistente no NetBeans como projeto existente.
+2. Execute biblioteca_schema.sql no MySQL para criar o banco e as tabelas.
+3. Adicione o MySQL Connector/J em Project Properties > Libraries > Add JAR/Folder.
+4. Configure usuário/senha em src/biblioteca/db/ConnectionFactory.java (padrão: root e senha vazia).
+5. Execute o projeto (Run Project).
+
+Modo normal: conecta no MySQL. Modo demonstração opcional e temporário:
+java -Dbiblioteca.demo=true -jar dist/BibliotecaPersistente.jar
+
+O Connector/J não é distribuído dentro do ZIP; baixe o JAR oficial do MySQL e o adicione ao projeto.
+
+ATENÇÃO: o arquivo .jar do Connector/J não foi incorporado neste pacote; a pasta
+lib contém este aviso e o caminho esperado já está configurado no projeto.
