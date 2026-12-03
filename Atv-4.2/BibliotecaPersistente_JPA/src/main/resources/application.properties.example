@@ -1,0 +1,7 @@
+# Copie estes valores para as opções de execução do NetBeans, se necessário.
+# -Dbiblioteca.db.url=jdbc:mysql://localhost:3306/biblioteca?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+# -Dbiblioteca.db.user=root
+# -Dbiblioteca.db.password=sua_senha
+# -Dbiblioteca.persistencia=jpa   (padrão)
+# -Dbiblioteca.persistencia=jdbc  (implementação JDBC comparativa)
+# -Dbiblioteca.persistencia=demo  (memória temporária, somente demonstração)

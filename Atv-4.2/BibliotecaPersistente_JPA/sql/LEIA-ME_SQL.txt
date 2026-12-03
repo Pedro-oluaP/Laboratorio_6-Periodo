@@ -1,0 +1,4 @@
+1) Banco novo: execute biblioteca_schema.sql.
+2) Banco criado na primeira entrega 3.3: faça backup e execute 01_migracao_da_primeira_entrega.sql uma única vez.
+3) A entidade Java Usuario mapeia a tabela membro já existente.
+4) O Hibernate está configurado com hbm2ddl.auto=validate; não cria/altera tabelas. O schema precisa estar atualizado antes de iniciar a aplicação.

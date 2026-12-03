@@ -1,0 +1,9 @@
+EVIDENCIAS DA ETAPA JPA/HIBERNATE
+
+01_menu_demo.png - menu principal e indicador de modo demonstração.
+02_livros_demo.png - tela de livros com quantidade total e disponível.
+03_membros_demo.png - cadastro/listagem de membros (entidade Usuario mapeada para a tabela membro).
+04_emprestimo_ativo_demo.png - empréstimo ativo; o seletor mostra disponibilidade 2/3.
+05_emprestimo_finalizado_demo.png - empréstimo finalizado; a disponibilidade retornou para 3/3.
+
+IMPORTANTE: as capturas são da interface Swing com BibliotecaDAODemo, um repositório em memória. Elas demonstram a navegação e a regra visual de empréstimo/devolução, mas NÃO comprovam gravação em MySQL nem execução do Hibernate. O projeto inclui BibliotecaDAOJPA, persistence.xml e teste automatizado de integração JPA com H2 para ser executado em ambiente com Maven e acesso às dependências.

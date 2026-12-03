@@ -1,0 +1,19 @@
+VALIDAÇÃO REALIZADA NESTA PREPARAÇÃO
+
+- Fontes Java principais compiladas sintaticamente com javac 21 usando stubs temporários da API Jakarta Persistence, apenas para checagem de sintaxe.
+- Fluxo da implementação de demonstração exercitado: empréstimo diminui quantidade disponível; devolução finaliza o empréstimo e restaura a quantidade.
+- Interface Swing aberta em ambiente gráfico virtual e capturas geradas para as telas principais.
+- pom.xml e persistence.xml criados com Hibernate ORM 7.4.17.Final e MySQL Connector/J 26.10.0.
+
+NÃO FOI POSSÍVEL NESTA PREPARAÇÃO
+- Baixar bibliotecas Maven: o ambiente não resolveu o host do Maven Central.
+- Conectar a um servidor MySQL externo/local.
+- Executar o Hibernate contra MySQL real ou executar os testes JUnit/H2 com as dependências reais.
+
+PRÓXIMA VALIDAÇÃO NO NETBEANS
+1. Abra o projeto e aguarde a resolução de dependências Maven.
+2. Execute o SQL completo ou a migração da etapa 3.3.
+3. Configure as propriedades da conexão.
+4. Rode o projeto no modo padrão JPA.
+5. Cadastre um livro, feche e reabra a aplicação; confirme que o dado persistiu.
+6. Rode Test > Test Project para executar os testes de integração JPA/H2.

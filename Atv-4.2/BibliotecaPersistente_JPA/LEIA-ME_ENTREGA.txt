@@ -1,0 +1,28 @@
+ENTREGA 4.2 - BIBLIOTECA PERSISTENTE COM JPA/HIBERNATE
+
+CONTEUDO
+- Código-fonte Java Swing organizado em MVC.
+- pom.xml com Hibernate ORM, MySQL Connector/J e JUnit.
+- persistence.xml com unidades MySQL (bibliotecaPU) e H2 para integração (bibliotecaTestPU).
+- Entidades Livro, Usuario e Emprestimo e os DAOs JPA.
+- Implementação JDBC preservada para comparação.
+- SQL para banco novo e migração para a base da primeira etapa.
+- Documento Comparativo_JDBC_JPA_e_Arquitetura.docx.
+- Evidências de interface na pasta evidencias/.
+
+ABRIR NO NETBEANS
+1. Extraia o ZIP.
+2. Abra a pasta BibliotecaPersistente_JPA no NetBeans como projeto Maven.
+3. Aguarde o Maven baixar as dependências.
+4. Execute o SQL apropriado em sql/.
+5. Configure -Dbiblioteca.db.url, -Dbiblioteca.db.user e -Dbiblioteca.db.password nas VM Options.
+6. Execute a classe biblioteca.App. O modo padrão é JPA/Hibernate.
+
+MODO JDBC
+Adicione -Dbiblioteca.persistencia=jdbc nas opções da JVM.
+
+ATENCAO SOBRE AS EVIDENCIAS
+As imagens fornecidas foram capturadas com dados em memória pelo repositório de demonstração. Elas demonstram o funcionamento visual e o fluxo de empréstimo/devolução, mas não comprovam gravação no MySQL. A execução integrada JPA/MySQL deve ser validada após baixar as dependências e configurar o banco no NetBeans. O ambiente de preparação não teve acesso ao Maven Central nem a um servidor MySQL.
+
+NOTA SOBRE O BUILD
+A primeira etapa estava em Ant. Nesta evolução, o projeto foi estruturado como Maven no NetBeans para resolver automaticamente as dependências transitivas do Hibernate/JPA. O PDF 4.2 não determina Ant como ferramenta de build. Se o professor exigir explicitamente a continuidade em Ant, será necessário adicionar manualmente ao projeto Ant todos os JARs listados no pom.xml e suas dependências transitivas.
