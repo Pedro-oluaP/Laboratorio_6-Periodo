@@ -1,0 +1,1 @@
+Pasta reservada para bibliotecas externas. O MySQL Connector/J deve ser baixado no site oficial e adicionado ao projeto pelo NetBeans (Project Properties > Libraries > Add JAR/Folder).

@@ -1,0 +1,92 @@
+TUTORIAL - SISTEMA DE GERENCIAMENTO DE FUNCIONÁRIOS
+Java Swing + JDBC + MySQL | IDE: Apache NetBeans | Projeto Java com Ant
+
+1. O QUE O SISTEMA FAZ
+O programa permite cadastrar, listar, atualizar e excluir funcionários.
+Cada registro possui ID, nome, cargo, data de contratação e salário.
+O ID é gerado automaticamente pelo MySQL.
+
+2. REQUISITOS
+- JDK 17 ou superior.
+- Apache NetBeans com suporte a projetos Java/Ant.
+- MySQL Server 8.0 ou superior.
+- MySQL Connector/J (driver JDBC).
+
+3. CONFIGURAR O BANCO DE DADOS
+1) Inicie o serviço do MySQL.
+2) Abra o MySQL Workbench ou outro cliente SQL.
+3) Abra o arquivo sql/empresa_rh.sql.txt deste projeto.
+4) Execute todo o script. Ele cria o banco empresa_rh e a tabela funcionarios.
+5) A tabela possui: id INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(100),
+   cargo VARCHAR(50), data_contratacao DATE e salario DECIMAL(10,2).
+
+4. ABRIR O PROJETO NO NETBEANS
+1) Extraia GerenciamentoFuncionarios_NetBeans.zip em uma pasta.
+2) No NetBeans, escolha File > Open Project (Arquivo > Abrir Projeto).
+3) Selecione a pasta GerenciamentoFuncionarios.
+4) Aguarde o IDE reconhecer o projeto Java com Ant.
+
+5. ADICIONAR O DRIVER JDBC
+1) Baixe o MySQL Connector/J compatível com seu MySQL no site oficial:
+   https://dev.mysql.com/downloads/connector/j/
+2) Extraia o pacote e localize mysql-connector-j-<versao>.jar.
+3) No NetBeans, clique com o botão direito no projeto e selecione Properties.
+4) Abra Libraries > Compile (ou Classpath, conforme a versão do NetBeans).
+5) Clique em Add JAR/Folder e selecione o arquivo .jar do Connector/J.
+6) Confirme em OK.
+   Observação: o driver não é incluído no ZIP; ele deve ser adicionado no computador.
+
+6. CONFIGURAR USUÁRIO E SENHA DO MYSQL
+Abra src/br/com/empresa/funcionarios/ConnectionFactory.java.
+Por padrão, a aplicação usa:
+- URL: jdbc:mysql://localhost:3306/empresa_rh
+- Usuário: root
+- Senha: vazia
+Altere as constantes USUARIO e SENHA para os dados do seu MySQL.
+Se necessário, altere também a URL (servidor/porta/banco).
+
+7. EXECUTAR
+1) Salve as alterações.
+2) Clique com o botão direito no projeto e escolha Clean and Build.
+3) Depois pressione F6 (Run Project).
+4) A janela Gestão de Funcionários será aberta.
+
+8. COMO NAVEGAR NA TELA
+- ID: preenchido automaticamente; não pode ser editado.
+- Nome completo: digite o nome do funcionário (até 100 caracteres).
+- Cargo: informe o cargo (até 50 caracteres).
+- Data de contratação: use AAAA-MM-DD. Exemplo: 2025-03-15.
+- Salário: informe um valor decimal. Exemplo: 3500,00.
+
+INSERIR: preencha os quatro campos e clique em "Inserir funcionário".
+A aplicação valida os dados, envia um INSERT com PreparedStatement, mostra
+uma confirmação e atualiza a tabela.
+
+LISTAR: clique em "Recarregar lista" para consultar os registros do banco.
+Os dados aparecem na tabela abaixo do formulário.
+
+ATUALIZAR: clique em uma linha da tabela. Os dados serão carregados no
+formulário. Edite os campos desejados e clique em "Atualizar selecionado".
+
+EXCLUIR: selecione a linha desejada e clique em "Excluir selecionado".
+Confirme a operação na caixa de diálogo.
+
+LIMPAR: clique em "Limpar campos" para apagar o conteúdo do formulário e
+remover a seleção da tabela.
+
+9. IMPLEMENTAÇÃO TÉCNICA
+- ConnectionFactory: centraliza a conexão JDBC com DriverManager.
+- Funcionario: classe de modelo dos dados.
+- FuncionarioDAO: contém INSERT, SELECT, UPDATE e DELETE usando PreparedStatement.
+- TelaPrincipal: interface Swing, validação, tabela e eventos dos botões.
+- Main: inicialização da interface.
+- Try-with-resources: fecha Connection, PreparedStatement e ResultSet.
+- Tratamento de SQLException e mensagens de confirmação/erro.
+
+10. OBSERVAÇÕES
+- O modo normal usa o MySQL real; Connector/J, banco e credenciais precisam
+  estar configurados para as operações funcionarem.
+- Há um modo de demonstração em memória para visualizar as operações sem MySQL.
+  Ele não salva dados no banco e serve apenas para demonstração da interface.
+- Para abrir esse modo no NetBeans, configure em Project Properties > Run >
+  VM Options: -Dcadastro.demo=true. Remova essa opção para voltar ao MySQL.

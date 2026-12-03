@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="GerenciamentoFuncionarios" default="default" basedir=".">
+    <description>Projeto Java Swing + JDBC - Gerenciamento de Funcionários</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

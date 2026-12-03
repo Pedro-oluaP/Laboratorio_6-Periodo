@@ -1,0 +1,37 @@
+ROTEIRO DO VÍDEO - SISTEMA DE GERENCIAMENTO DE FUNCIONÁRIOS
+
+A demonstração utiliza o modo demonstrativo em memória para apresentar os
+fluxos de interface sem exigir uma instância MySQL neste ambiente. Os dados
+inseridos no vídeo são temporários e não são gravados no banco de dados.
+
+Narração sugerida:
+
+1. Apresentação
+"Este é o Sistema de Gerenciamento de Funcionários, desenvolvido em Java
+Swing com acesso a dados por JDBC. A tela principal reúne o formulário de
+cadastro e a tabela com os funcionários registrados."
+
+2. Cadastro
+"Para cadastrar, informe o nome, o cargo, a data de contratação no formato
+AAAA-MM-DD e o salário. O identificador é gerado automaticamente. Ao clicar
+em Inserir funcionário, o sistema valida os campos, realiza a inclusão e
+atualiza a tabela."
+
+3. Atualização
+"Para alterar um funcionário, selecione sua linha na tabela. Os dados são
+carregados no formulário. Faça as alterações necessárias e clique em
+Atualizar selecionado."
+
+4. Exclusão
+"Para excluir, selecione o funcionário e clique em Excluir selecionado.
+O sistema solicita confirmação antes de remover o registro."
+
+5. Consulta e encerramento
+"O botão Recarregar lista consulta novamente os funcionários, enquanto
+Limpar campos prepara o formulário para um novo cadastro. Na execução normal,
+a classe ConnectionFactory abre a conexão MySQL e o DAO executa as operações
+CRUD com PreparedStatement. Esta gravação usa dados de demonstração em memória."
+
+Para gravar uma versão final integrada ao MySQL, configure o Connector/J,
+execute o script SQL e repita os mesmos passos no NetBeans com o modo de
+demonstração desativado.
