@@ -1,0 +1,104 @@
+TUTORIAL - SISTEMA CADASTROALUNOS
+Java Swing + JDBC + MySQL | Projeto Ant para NetBeans
+
+1. OBJETIVO
+O sistema permite cadastrar e consultar alunos, professores e cursos. Os dados
+são gravados no banco de dados MySQL por meio de JDBC.
+
+2. REQUISITOS
+- JDK 17 ou superior.
+- Apache NetBeans com suporte a projetos Java com Ant.
+- MySQL Server em execução.
+- MySQL Connector/J (driver JDBC).
+
+3. PREPARAR O BANCO DE DADOS
+1) Abra o MySQL Workbench (ou outro cliente MySQL).
+2) Abra e execute o arquivo database/escola.sql, que também está disponível na
+   raiz como escola.sql.txt.
+3) O script cria o banco escola e as tabelas aluno, professor e curso.
+
+Estrutura criada:
+- aluno(id, nome, email)
+- professor(id, nome, disciplina)
+- curso(id, nome, carga_horaria)
+
+4. CONFIGURAR O DRIVER JDBC NO NETBEANS
+1) Baixe o MySQL Connector/J pelo site oficial:
+   https://dev.mysql.com/downloads/connector/j/
+2) Extraia o arquivo baixado.
+3) Copie o arquivo .jar para a pasta lib do projeto.
+4) Renomeie a cópia para mysql-connector-j.jar.
+5) No NetBeans, clique com o botão direito em CadastroAlunos > Properties.
+6) Acesse Libraries > Add JAR/Folder e selecione lib/mysql-connector-j.jar.
+7) Confirme em OK.
+
+5. CONFIGURAR USUÁRIO E SENHA DO MYSQL
+A classe ConnectionFactory usa, por padrão:
+- URL: jdbc:mysql://localhost:3306/escola
+- Usuário: root
+- Senha: vazia
+
+Se o seu MySQL utilizar outra configuração, abra:
+src/br/com/cadastroalunos/ConnectionFactory.java
+
+Altere USUARIO_PADRAO e SENHA_PADRAO conforme sua instalação. A URL também pode
+ser ajustada em URL_PADRAO.
+
+Opcionalmente, a aplicação aceita as variáveis de ambiente:
+- CADASTRO_DB_URL
+- CADASTRO_DB_USER
+- CADASTRO_DB_PASSWORD
+
+6. ABRIR E EXECUTAR NO NETBEANS
+1) Extraia o ZIP em uma pasta de sua preferência.
+2) Abra o Apache NetBeans.
+3) Selecione File > Open Project.
+4) Escolha a pasta CadastroAlunos (a pasta que contém build.xml e nbproject).
+5) Aguarde o NetBeans carregar o projeto.
+6) Clique em Run Project (ou pressione F6).
+
+O projeto é Java com Ant, sem Maven. A classe principal é
+br.com.cadastroalunos.Main.
+
+7. COMO NAVEGAR NO SISTEMA
+Ao iniciar, a janela apresenta três abas na parte superior:
+
+ABA ALUNOS
+- Informe o Nome.
+- Informe um E-mail válido.
+- Clique em Inserir para gravar o aluno no banco.
+- Os campos são limpos após o cadastro.
+- Clique em Listar para consultar os alunos cadastrados.
+- Os resultados aparecem na tabela abaixo do formulário.
+
+ABA PROFESSORES
+- Informe o Nome do professor.
+- Informe a Disciplina.
+- Clique em Inserir para salvar.
+- Clique em Listar para atualizar a tabela de professores.
+
+ABA CURSOS
+- Informe o Nome do curso.
+- Informe a Carga horária em horas (número inteiro positivo).
+- Clique em Inserir para salvar.
+- Clique em Listar para consultar os cursos.
+
+Em todas as abas, o sistema mostra uma mensagem de confirmação ou de erro.
+A tabela permite ordenar os registros clicando nos títulos das colunas.
+
+8. OBSERVAÇÕES E SOLUÇÃO DE PROBLEMAS
+- Se aparecer mensagem informando que o driver não foi encontrado, confira se o
+  MySQL Connector/J foi adicionado em Project Properties > Libraries.
+- Se houver erro de conexão, confirme se o serviço MySQL está iniciado, se o
+  banco escola foi criado e se usuário e senha estão corretos.
+- Se aparecer "Unknown database 'escola'", execute o arquivo database/escola.sql.
+- O botão Listar consulta os dados que já estão gravados no MySQL.
+
+9. ARQUIVOS PRINCIPAIS
+- src/br/com/cadastroalunos/Main.java: inicialização.
+- src/br/com/cadastroalunos/TelaPrincipal.java: janela e abas.
+- src/br/com/cadastroalunos/RegistroPanel.java: formulários, inserção e listagem.
+- src/br/com/cadastroalunos/ConnectionFactory.java: conexão JDBC.
+- database/escola.sql: criação do banco e das tabelas.
+
+FIM DO TUTORIAL

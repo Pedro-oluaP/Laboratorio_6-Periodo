@@ -1,0 +1,11 @@
+DRIVER JDBC MYSQL
+
+Baixe o MySQL Connector/J no site oficial:
+https://dev.mysql.com/downloads/connector/j/
+
+Extraia o pacote e copie o arquivo .jar do Connector/J para esta pasta.
+Renomeie o arquivo copiado para:
+mysql-connector-j.jar
+
+No NetBeans, tambem e possivel adicionar o arquivo pelo menu:
+Project Properties > Libraries > Add JAR/Folder.

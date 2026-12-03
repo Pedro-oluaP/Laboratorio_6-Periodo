@@ -1,0 +1,41 @@
+ROTEIRO PARA A APRESENTAÇÃO DO PROJETO (2 A 3 MINUTOS)
+
+Antes de gravar:
+- Inicie o MySQL e confira se o banco escola existe.
+- Confirme que o MySQL Connector/J foi adicionado ao projeto no NetBeans.
+- Abra CadastroAlunos no NetBeans e execute com F6.
+- Deixe a janela do sistema visível e maximize-a.
+- Use a Gravação de Tela do Windows (Win + G) ou outro gravador com microfone.
+
+NARRAÇÃO SUGERIDA:
+
+"Olá. Este é o projeto CadastroAlunos, desenvolvido em Java Swing, utilizando
+JDBC para conectar ao banco de dados MySQL. O projeto foi criado com Ant, sem
+Maven, conforme solicitado na atividade.
+
+Na tela principal temos três abas: Alunos, Professores e Cursos. Cada aba possui
+campos para preenchimento, o botão Inserir, o botão Listar e uma tabela para
+visualizar os registros cadastrados.
+
+Na aba Alunos, vou informar um nome e um e-mail e clicar em Inserir. O sistema
+valida os campos, grava os dados na tabela aluno usando PreparedStatement,
+mostra uma mensagem de confirmação e limpa os campos. Ao clicar em Listar, os
+registros salvos no MySQL aparecem na tabela.
+
+Na aba Professores, o procedimento é semelhante: informo o nome e a disciplina,
+insiro o registro e depois utilizo Listar para consultar os dados.
+
+Na aba Cursos, informo o nome e a carga horária em horas. A carga horária deve
+ser um número inteiro positivo. Depois de inserir, posso listar os cursos na
+tabela.
+
+A conexão com o banco é centralizada na classe ConnectionFactory. O script
+escola.sql cria o banco escola e as três tabelas. O sistema também trata erros
+de banco de dados e apresenta mensagens para orientar o usuário.
+
+Assim, a aplicação permite cadastrar e listar alunos, professores e cursos com
+persistência no MySQL. Obrigado."
+
+Sugestão de demonstração: faça pelo menos um cadastro real em cada aba e clique
+em Listar depois de cada inserção, para que o vídeo mostre a persistência dos
+registros no banco de dados.

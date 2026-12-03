@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CadastroAlunos" default="run" basedir=".">
+    <description>Projeto Java Swing com JDBC e MySQL - sem Maven.</description>
+
+    <property name="src.dir" location="src" />
+    <property name="build.dir" location="build" />
+    <property name="build.classes.dir" location="${build.dir}/classes" />
+    <property name="dist.dir" location="dist" />
+    <property name="dist.jar" location="${dist.dir}/CadastroAlunos.jar" />
+    <property name="mysql.connector.jar" location="lib/mysql-connector-j.jar" />
+    <property name="main.class" value="br.com.cadastroalunos.Main" />
+
+    <path id="runtime.classpath">
+        <pathelement location="${mysql.connector.jar}" />
+    </path>
+
+    <target name="clean" description="Remove arquivos compilados">
+        <delete dir="${build.dir}" />
+        <delete dir="${dist.dir}" />
+    </target>
+
+    <target name="init">
+        <mkdir dir="${build.classes.dir}" />
+        <mkdir dir="${dist.dir}" />
+    </target>
+
+    <target name="compile" depends="init" description="Compila o codigo Java">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}"
+               encoding="UTF-8" source="17" target="17"
+               includeantruntime="false" debug="true">
+            <classpath refid="runtime.classpath" />
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="**/*.java" />
+        </copy>
+    </target>
+
+    <target name="run" depends="compile" description="Executa o sistema">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}" />
+                <path refid="runtime.classpath" />
+            </classpath>
+        </java>
+    </target>
+
+    <target name="build" depends="jar" description="Compila o projeto e gera o JAR" />
+
+    <target name="rebuild" depends="clean,build" description="Limpa e recompila o projeto" />
+
+    <target name="jar" depends="compile" description="Gera o arquivo JAR">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}" />
+            </manifest>
+        </jar>
+    </target>
+</project>
